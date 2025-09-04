@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>转盘抽奖 Demo</title>
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<div class="app">
+		<header class="app__header">
+			<h1>转盘抽奖</h1>
+		</header>
+		<main class="app__main">
+			<section class="wheel-section">
+				<div class="wheel-wrap">
+					<canvas id="wheelCanvas" aria-label="转盘"></canvas>
+				</div>
+				<div class="controls">
+					<button id="btnSpin" class="btn primary">开始</button>
+					<button id="btnStop" class="btn" title="紧急停止">停止</button>
+				</div>
+				<div class="result" id="lastResult" aria-live="polite"></div>
+			</section>
+
+			<section class="config-section">
+				<h2>配置表</h2>
+				<div class="config-actions">
+					<button id="btnAddRow" class="btn">新增物品</button>
+					<button id="btnNormalize" class="btn">概率归一化</button>
+					<button id="btnSaveConfig" class="btn primary">保存配置</button>
+					<input type="file" id="configImport" accept="application/json" class="file-input" />
+					<button id="btnExportConfig" class="btn">导出配置</button>
+				</div>
+				<div class="table-wrap">
+					<table class="config-table" id="configTable">
+						<thead>
+							<tr>
+								<th>物品名称</th>
+								<th>数量</th>
+								<th>品质</th>
+								<th>概率</th>
+								<th>是碎片</th>
+								<th>操作</th>
+							</tr>
+						</thead>
+						<tbody id="configTbody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="inventory-section">
+				<h2>背包与历史</h2>
+				<div class="inventory-actions">
+					<button id="btnResetInventory" class="btn danger">清空背包</button>
+					<button id="btnExportInventory" class="btn">导出背包</button>
+					<input type="file" id="inventoryImport" accept="application/json" class="file-input" />
+				</div>
+				<ul id="inventoryList" class="inventory-list"></ul>
+				<h3>历史记录</h3>
+				<ol id="historyList" class="history-list"></ol>
+			</section>
+		</main>
+		<footer class="app__footer">
+			<small>本地存储持久化 | 组件化设计 | 低延迟动画</small>
+		</footer>
+	</div>
+
+	<script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
